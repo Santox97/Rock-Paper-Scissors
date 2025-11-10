@@ -1,92 +1,105 @@
+//ROCK PAPER AND SCISSORS
+let humanScore = 0;
+let computerScore = 0;
+let scorePoint = 0;
 
-playGame();
+function winnerSelect(){
+    if (humanScore || computerScore == 5){
+    if (computerScore == 5){
+        location.reload(true);
+        alert(`La maquina ha ganado ${computerScore} vs ${humanScore}.`);
+    }
+    else if (humanScore == 5){
+        location.reload(true);
+        alert(`Has ganado ${humanScore} vs ${computerScore}.`);
+    }
+}
+}
+
+const rBtn = document.querySelector("#rBtn");
+rBtn.addEventListener('click', () => {
+    const humanChoice = "rock";
+    const computerChoice = getComputerChoice();
+    playRound(computerChoice, humanChoice);
+});
+const pBtn = document.querySelector("#pBtn");
+pBtn.addEventListener("click", () => {
+    const humanChoice = "paper";
+    const computerChoice = getComputerChoice();
+    playRound(computerChoice, humanChoice);
+});
+const sBtn = document.querySelector("#sBtn");
+sBtn.addEventListener("click", () => {
+    const humanChoice = "scissors";
+    const computerChoice = getComputerChoice();
+    playRound(computerChoice, humanChoice);
+});
 
 function getComputerChoice(){
-    const randomNumber = Math.floor(Math.random() * 3);
-    if (randomNumber >= 0){ return "rock"; }
-    else if (randomNumber >= 1){ return "paper";}
-    else { return "scissors"}
+    const randomNumber = Math.floor(Math.random()*3);
+    if (randomNumber >= 2){return "rock"}
+    else if (randomNumber >= 1){return "paper"}
+    else {return "scissors"}
 }
-function getHumanChoice(){
-    let choise = prompt("Chose Rock 🪨, Paper 📃 or Scissors ✂️").toLowerCase();
-    if (choise == "rock"){ return "rock"; }
-    else if (choise == "paper"){ return "paper";}
-    else { return "scissors"}
-}
-
-function playGame(){
-    let humanScore = 0;
-    let computerScore = 0;
-
-    function playRound(humanChoice, computerChoice) {
-        
-        //LOGIC rock
-        if (humanChoice === "rock"){
-            if (humanChoice === "rock" && computerChoice === "rock") {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("Its Tie! Same choise.")
-            }
-            else if (humanChoice === "rock" && computerChoice === "paper") {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You lose! paper beats rock.");
-                computerScore++;
-            }
-            else {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You win! rock beats scissors.");
-                humanScore++;
-            }
-        }
-        //LOGIC paper
-        else if (humanChoice == "paper"){
-            if ((humanChoice == "paper") && (computerChoice == "rock")) {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You win! paper beats rock.");
-                humanScore++;
-            }
-            else if ((humanChoice == "paper") && (computerChoice == "scissors")) {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You lose! Scissors beats paper.");
-                computerScore++;
-            }
-            else {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("Its Tie! same choise");
-            }
-        }
-        //LOGIC Scissors
-        else {
-            if (humanChoice == "scissors" && computerChoice == "paper") {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You win! scissors beats paper.");
-                humanScore++;
-            }
-            else if (humanChoice == "scissors" && computerChoice == "rock") {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("You lose! rock beats scissors.");
-                computerScore++;
-            }
-            else {
-                console.log(`your selection was ${humanChoice} vs ${computerChoice}`);
-                console.log("Its Tie! same choise");
-            }
-        }
-        
+function playRound(computerChoice, humanChoice){
+    const score = document.querySelector("#score");
+    const result = document.createElement("p");
+    let humanTable = document.querySelector("#hTable");
+    let humanPoints = document.querySelector("#hPoints");
+    let computerTable = document.querySelector("#cTable");
+    let computerPoints = document.querySelector("#cPoints");
+    function playerScore(humanPoints,humanTable){
+        humanPoints.textContent = humanScore;
+        humanTable.appendChild(humanPoints);
     }
-    let humanChoice = getHumanChoice();
-    let computerChoice = getComputerChoice();
-    playRound(computerChoice, humanChoice);
-    
-    /*do{
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
-        playRound(computerChoice, humanChoice);
+    function machineScore(computerPoints,computerTable){
+        computerPoints.textContent = computerScore;
+        computerTable.appendChild(computerPoints);
     }
-    while(humanScore == 3 || computerScore == 3);
-    if (humanScore == 3){
-        console.log(`You won the match! ${humanScore} vs ${computerScore}`);
+    if(humanChoice === "rock"){
+        if (humanChoice === "rock" && computerChoice === "scissors") {
+            result.textContent = "You chose Rock and computer " + computerChoice + "! rock beats scissors, you win!";
+            score.appendChild(result);
+            humanScore = humanScore +1;
+            playerScore(humanPoints,humanTable);
+            winnerSelect();
+        } else if (humanChoice === "rock" && computerChoice === "paper") {
+            result.textContent = "You chose Rock and computer " + computerChoice + "! paper beats rock, you lose.";
+            score.appendChild(result);
+            computerScore = computerScore +1;
+            machineScore(computerPoints,computerTable);
+            winnerSelect();
+            }
+        else { result.textContent = "You chose rock and computer " + computerChoice + ", its tie."; score.appendChild(result); }
+    } else if(humanChoice === "paper"){
+        if (humanChoice === "paper" && computerChoice === "rock") {
+            result.textContent = "You chose Paper and computer " + computerChoice + "! paper beats rock, you win!";
+            score.appendChild(result);
+            humanScore = humanScore + 1;
+            playerScore(humanPoints,humanTable);
+            winnerSelect();
+        } else if (humanChoice === "paper" && computerChoice === "scissors") {
+            result.textContent = "You chose paper and computer " + computerChoice + "! scissors beats paper, you lose.";
+            score.appendChild(result);
+            computerScore = computerScore +1;
+            machineScore(computerPoints,computerTable);
+            winnerSelect();
+            }
+        else { console.log("You chose paper and computer " + computerChoice + ", its tie.") }
+    } else{
+        if (humanChoice === "scissors" && computerChoice === "paper") {
+            result.textContent = ("You chose scissors and computer " + computerChoice + "! scissors beats paper, you win!");
+            humanScore = humanScore + 1;
+            score.appendChild(result);
+            playerScore(humanPoints,humanTable);
+            winnerSelect();
+        } else if (humanChoice === "scissors" && computerChoice === "rock") {
+            result.textContent = ("You chose scissors and computer " + computerChoice + "! rock beats scissors, you lose.");
+            score.appendChild(result);
+            computerScore = computerScore +1;
+            machineScore(computerPoints,computerTable);
+            winnerSelect();
+            }
+        else { console.log("You chose scissors and computer " + computerChoice + ", its tie.") }
     }
-    else{
-        console.log(`You lost the match! ${computerScore} vs ${humanScore}`);
-    }*/
 }
